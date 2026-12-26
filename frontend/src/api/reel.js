@@ -66,7 +66,7 @@ export const apiReelle = {
   },
   ajouterProche: (corps) => json(ROUTES.proches, { method: 'POST', body: corps }),
 
-    listeAttente: async () => liste(await json(ROUTES.attenteListe)).map(avecNoms),
+  listeAttente: async () => liste(await json(ROUTES.attenteListe)).map(avecNoms),
   rejoindreListeAttente: (corps) => json(ROUTES.attente, { method: 'POST', body: corps }),
   quitterListeAttente: (id) => json(`${ROUTES.attente}/${id}`, { method: 'DELETE' }),
 
@@ -74,13 +74,20 @@ export const apiReelle = {
     const d = await json(ROUTES.planning, { params: { jour, medecin } });
     return {
       jour: d.jour ?? jour,
-      rendezVous: (d.rendezVous ?? []).map((r) => ({ ...r, heure: r.heure ?? heure(r.debut), patient: avecNom(r.patient) })),
+      rendezVous: (d.rendezVous ?? []).map((r) => ({ ...r, heure: r.heure ?? heure(r.debut), patient: typeof r.patient === 'string' ? { nom: r.patient } : avecNom(r.patient) })),
       creneauxLibres: (d.creneauxLibres ?? []).map(creneauLibre),
     };
   },
   changerStatut: (id, statut) => json(ROUTES.statut(id), { method: 'PATCH', body: { statut } }),
-  notes: async (id) => liste(await json(ROUTES.notes(id))),
-  ajouterNote: (id, contenu) => json(ROUTES.notes(id), { method: 'POST', body: { contenu } }),
+  notes: async (id) => {
+    try {
+      return [await json(ROUTES.notes(id))];
+    } catch (err) {
+      if (err.status === 404) return []; // pas encore de note
+      throw err;
+    }
+  },
+  ajouterNote: (id, contenu) => json(ROUTES.notes(id), { method: 'PUT', body: { contenu } }),
   medecinsCabinet: async () => liste(await json(ROUTES.medecinsCabinet)).map(avecNom),
   chercherPatients: async (q) => liste(await json(ROUTES.patients, { params: { q } })).map(avecNom),
   horaires: async () => liste(await json(ROUTES.horaires)),
@@ -91,7 +98,7 @@ export const apiReelle = {
   medecinsAdmin: async () => liste(await json(ROUTES.adminMedecins)).map(avecNom),
   validerMedecin: (id, valide) => json(`${ROUTES.adminMedecins}/${id}/validation`, { method: 'PATCH', body: { valide } }),
   utilisateurs: async (params) => liste(await json(ROUTES.adminUtilisateurs, { params })),
-    activerUtilisateur: (id, actif) => json(`${ROUTES.adminUtilisateurs}/${id}/suspension`, { method: 'PATCH', body: { actif } }),
+  activerUtilisateur: (id, actif) => json(`${ROUTES.adminUtilisateurs}/${id}/suspension`, { method: 'PATCH', body: { actif } }),
   journal: (params) => json(ROUTES.journal, { params }),
 
   async chat(message, conversationId, onOutil) {

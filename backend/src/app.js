@@ -18,12 +18,14 @@ import toolLogsRoutes from './routes/toolLogs.routes.js';
 import pendingActionsRoutes from './routes/pendingActions.routes.js';
 import assistantRoutes from './routes/assistant.routes.js';
 import patientsRoutes from './routes/patients.routes.js';
-
+import swaggerUi from 'swagger-ui-express';
+import { openapi } from './docs/openapi.js';
 const app = express();
 app.use(helmet());
 app.use(cors());
 app.use(express.json());
 if (process.env.NODE_ENV !== 'test') app.use(morgan('dev'));
+app.use('/api/docs', swaggerUi.serve, swaggerUi.setup(openapi));
 app.use(rateLimit({ windowMs: 15 * 60 * 1000, limit: 300 }));
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', service: 'tabibi-api' });

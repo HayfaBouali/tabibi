@@ -13,11 +13,12 @@ export const ROUTES = {
   rendezVous: '/appointments', //                 ❓ POST { medecin, debut, patient?, motif? }
   mesRendezVous: '/appointments/mine', //         ❓ GET ?periode=a_venir|passes|tous
   annuler: (id) => `/appointments/${id}/cancel`, // ❓ PATCH
-  statut: (id) => `/appointments/${id}/status`, //  ❓ PATCH { statut }
+   statut: (id) => `/appointments/${id}/attendance`,
   notes: (id) => `/appointments/${id}/notes`, //    ❓ GET, POST { contenu }
   proches: '/patients/relatives', //              ❓ GET, POST { nom, dateNaissance }
   patients: '/patients', //                       ❓ GET ?q
-  attente: '/waitlist', //                        ❓ GET, POST ; DELETE /:id
+  attente: '/waitlist', //  
+  attenteListe: '/waitlist/mine',
   planning: '/planning', //                       ❓ GET ?jour&medecin
   medecinsCabinet: '/planning/doctors', //        ❓ GET
   horaires: '/schedules', //                      ❓ GET, POST ; DELETE /:id

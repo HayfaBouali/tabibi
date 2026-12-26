@@ -66,7 +66,7 @@ export const apiReelle = {
   },
   ajouterProche: (corps) => json(ROUTES.proches, { method: 'POST', body: corps }),
 
-  listeAttente: async () => liste(await json(ROUTES.attente)).map(avecNoms),
+    listeAttente: async () => liste(await json(ROUTES.attenteListe)).map(avecNoms),
   rejoindreListeAttente: (corps) => json(ROUTES.attente, { method: 'POST', body: corps }),
   quitterListeAttente: (id) => json(`${ROUTES.attente}/${id}`, { method: 'DELETE' }),
 
@@ -89,9 +89,9 @@ export const apiReelle = {
 
   statistiques: (params) => json(ROUTES.statistiques, { params }),
   medecinsAdmin: async () => liste(await json(ROUTES.adminMedecins)).map(avecNom),
-  validerMedecin: (id, valide) => json(`${ROUTES.adminMedecins}/${id}`, { method: 'PATCH', body: { valide } }),
+  validerMedecin: (id, valide) => json(`${ROUTES.adminMedecins}/${id}/validation`, { method: 'PATCH', body: { valide } }),
   utilisateurs: async (params) => liste(await json(ROUTES.adminUtilisateurs, { params })),
-  activerUtilisateur: (id, actif) => json(`${ROUTES.adminUtilisateurs}/${id}`, { method: 'PATCH', body: { actif } }),
+    activerUtilisateur: (id, actif) => json(`${ROUTES.adminUtilisateurs}/${id}/suspension`, { method: 'PATCH', body: { actif } }),
   journal: (params) => json(ROUTES.journal, { params }),
 
   async chat(message, conversationId, onOutil) {

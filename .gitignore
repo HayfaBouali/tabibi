@@ -1,9 +1,6 @@
-node_modules
 .env
-
-coverage
-envoi.txt
-envoi-backend.txt
-
+node_modules/
+coverage/
+dist/
+envoi*.txt
 api.ps1
-envoi.txt

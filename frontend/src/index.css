@@ -1,0 +1,50 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --color-brand-50: #eef5fc;
+  --color-brand-100: #d9e9f8;
+  --color-brand-200: #b8d5f0;
+  --color-brand-300: #88b9e6;
+  --color-brand-400: #5596d7;
+  --color-brand-500: #3279c2;
+  --color-brand-600: #2361a6;
+  --color-brand-700: #1e4f89;
+  --color-brand-800: #1c4372;
+  --color-brand-900: #183559;
+  --color-coral-50: #fff2ee;
+  --color-coral-100: #ffe1d9;
+  --color-coral-500: #ee6c4d;
+  --color-coral-600: #d9522f;
+  --color-cream: #f9f4eb;
+  --color-ink: #17233a;
+
+  --shadow-soft: 0 18px 40px -20px rgb(23 35 58 / 0.3);
+  --animate-apparaitre: apparaitre 0.35s ease both;
+  @keyframes apparaitre {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+@layer base {
+  body { @apply bg-slate-50 text-ink antialiased; }
+  h1, h2, h3 { @apply tracking-tight; }
+  button:not(:disabled), select, [role='button'] { cursor: pointer; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-brand-500; }
+}
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold whitespace-nowrap transition disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-primary { @apply bg-brand-600 text-white shadow-xs hover:bg-brand-700; }
+  .btn-accent { @apply bg-coral-500 text-white shadow-xs hover:bg-coral-600; }
+  .btn-secondary { @apply border border-slate-200 bg-white text-ink hover:border-slate-300 hover:bg-slate-50; }
+  .btn-ghost { @apply text-slate-600 hover:bg-slate-100 hover:text-ink; }
+  .btn-danger { @apply bg-red-50 text-red-700 hover:bg-red-100; }
+  .btn-sm { @apply rounded-lg px-3 py-1.5 text-xs; }
+  .card { @apply rounded-2xl border border-slate-200/70 bg-white; }
+  .input { @apply w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-ink outline-hidden transition placeholder:text-slate-400 focus:border-brand-500 focus:ring-4 focus:ring-brand-100; }
+  .label { @apply mb-1.5 block text-sm font-semibold text-slate-700; }
+  .badge { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold; }
+}

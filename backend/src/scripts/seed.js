@@ -184,6 +184,11 @@ const futureStatut = () => {
   if (r < 0.96) return 'ANNULE_PATIENT';
   return 'ANNULE_CABINET';
 };
+const maxAbsences = (p) => {
+  if (p === patientDocs[0] || p === patientDocs[30]) return 0; // patient1 et Adam
+  if (p === patientDocs[1]) return Infinity; // patient2 : pour montrer le blocage
+  return 2;
+};
 
 const appointmentDocs = [];
 const noteDocs = [];
@@ -216,7 +221,8 @@ doctorDocs.forEach((d, i) => {
         }
         if (!patient) continue;
 
-        const statut = isPast ? pastStatut() : futureStatut();
+                let statut = isPast ? pastStatut() : futureStatut();
+        if (statut === 'ABSENT' && patient.absences.length >= maxAbsences(patient)) statut = 'HONORE';
         const actif = !statut.startsWith('ANNULE');
         if (!isPast && actif) {
           const key = `${patient._id}-${d._id}`;
@@ -276,6 +282,7 @@ await Waitlist.insertMany(waitlistDocs);
 for (const [name, M] of Object.entries(models)) {
   console.log(`  ${name.padEnd(17)} ${await M.countDocuments()}`);
 }
+console.log(`Patients avec 3 absences ou plus : ${patientDocs.filter((p) => p.absences.length >= 3).length}`);
 console.log(`\nMot de passe de tous les comptes : ${PASSWORD}`);
 console.log('Comptes de test :');
 console.log('  admin@tabibi.tn           (administrateur)');

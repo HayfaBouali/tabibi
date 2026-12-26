@@ -1,0 +1,48 @@
+services:
+  mongo:
+    image: mongo:8
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build: ./backend
+    image: tabibi-backend
+    env_file: ./backend/.env
+    environment:
+      PORT: "5000"
+      MCP_URL: http://mcp:5001/mcp
+      MONGO_URI: mongodb://mongo:27017/tabibi
+    depends_on:
+      mongo:
+        condition: service_healthy
+
+  mcp:
+    image: tabibi-backend
+    command: ["node", "src/mcp/http.js"]
+    env_file: ./backend/.env
+    environment:
+      MONGO_URI: mongodb://mongo:27017/tabibi
+      MCP_HOST: 0.0.0.0
+      MCP_PORT: "5001"
+    ports:
+      - "127.0.0.1:5001:5001"
+    depends_on:
+      mongo:
+        condition: service_healthy
+      api:
+        condition: service_started
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - api
+
+volumes:
+  mongo_data:

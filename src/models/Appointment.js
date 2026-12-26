@@ -11,6 +11,7 @@ const appointmentSchema = new mongoose.Schema(
     motif: { type: String, trim: true },
     statut: { type: String, enum: STATUTS, default: 'RESERVE' },
     actif: { type: Boolean, default: true }, // false quand le rendez-vous est annulé
+    rappelPour: { type: Date }, // début du rendez-vous pour lequel le rappel a été envoyé
     creePar: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
     historique: [
       {

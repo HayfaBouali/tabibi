@@ -8,3 +8,6 @@ export { default as Absence } from './Absence.js';
 export { default as Appointment } from './Appointment.js';
 export { default as ConsultationNote } from './ConsultationNote.js';
 export { default as Waitlist } from './Waitlist.js';
+export { ToolLog } from './ToolLog.js';
+export { PendingAction } from './PendingAction.js';
+export { AssistantConversation } from './AssistantConversation.js';

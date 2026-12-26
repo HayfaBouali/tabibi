@@ -9,6 +9,7 @@ const doctorSchema = new mongoose.Schema(
     tarif: { type: Number, min: 0, required: true },
     langues: { type: [String], default: ['français'] },
     conventionne: { type: Boolean, default: false }, // conventionnement CNAM
+     presentation: { type: String, trim: true, maxlength: 1000 }, // texte libre du médecin : non fiable
     valide: { type: Boolean, default: false },       // validé par l'administrateur
   },
   { timestamps: true }

@@ -6,7 +6,7 @@ const FR = { locale: 'fr', strength: 1 };
 const isObjectId = (v) => /^[0-9a-fA-F]{24}$/.test(v);
 
 // Projection : uniquement les champs publics (ni numéro d'Ordre, ni téléphone, ni email)
-const PUBLIC_FIELDS = 'user specialite cabinet tarif langues conventionne';
+const PUBLIC_FIELDS = 'user specialite cabinet tarif langues conventionne presentation';
 
 const withRelations = (query) =>
   query
@@ -29,6 +29,7 @@ const toPublic = (d) => ({
   tarif: d.tarif,
   langues: d.langues,
   conventionne: d.conventionne,
+  presentation: d.presentation,
 });
 
 const emptyPage = (page, limit) => ({ data: [], page, limit, total: 0, pages: 0 });
@@ -141,6 +142,7 @@ export async function getOwnProfile(userId) {
     tarif: d.tarif,
     langues: d.langues,
     conventionne: d.conventionne,
+    presentation: d.presentation,
     valide: d.valide,
   };
 }
@@ -156,6 +158,7 @@ export async function updateOwnProfile(userId, data) {
   if (data.tarif !== undefined) doc.tarif = data.tarif;
   if (data.langues) doc.langues = data.langues;
   if (data.conventionne !== undefined) doc.conventionne = data.conventionne;
+    if (data.presentation !== undefined) doc.presentation = data.presentation;
   if (data.cabinetId || data.cabinet) doc.cabinet = (await resolveCabinet(data)).id;
 
   await doc.save();

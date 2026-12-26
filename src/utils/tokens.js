@@ -1,22 +1,36 @@
 import jwt from 'jsonwebtoken';
-import crypto from 'crypto';
+import crypto from 'node:crypto';
 import { env } from '../config/env.js';
 
-export const signAccessToken = (user) =>
-  jwt.sign({ role: user.role }, env.jwtAccessSecret, {
+export function signAccessToken(user) {
+  return jwt.sign({ role: user.role }, env.jwtAccessSecret, {
     subject: String(user._id),
     expiresIn: env.jwtAccessExpires,
   });
+}
 
-// jti = identifiant unique, pour que deux refresh tokens ne soient jamais identiques
-export const signRefreshToken = (user) =>
-  jwt.sign({ jti: crypto.randomUUID() }, env.jwtRefreshSecret, {
+// Jeton réservé au MCP : scope 'mcp' et durée courte. `authenticate` le refuse :
+// un assistant, même avec un terminal, ne peut pas confirmer lui-même.
+export function signMcpToken(user, ttl = '5m') {
+  return jwt.sign({ role: user.role, scope: 'mcp' }, env.jwtAccessSecret, {
+    subject: String(user._id ?? user.id), // document Mongoose ou req.user
+    expiresIn: ttl,
+    algorithm: 'HS256',
+  });
+}
+
+export function signRefreshToken(user) {
+  // jti : deux refresh tokens ne sont jamais identiques.
+  return jwt.sign({ jti: crypto.randomUUID() }, env.jwtRefreshSecret, {
     subject: String(user._id),
     expiresIn: env.jwtRefreshExpires,
   });
+}
 
-export const verifyRefreshToken = (token) =>
-  jwt.verify(token, env.jwtRefreshSecret, { algorithms: ['HS256'] });
+export function verifyRefreshToken(token) {
+  return jwt.verify(token, env.jwtRefreshSecret, { algorithms: ['HS256'] });
+}
 
-export const hashToken = (token) =>
-  crypto.createHash('sha256').update(token).digest('hex');
+export function hashToken(token) {
+  return crypto.createHash('sha256').update(token).digest('hex');
+}

@@ -49,6 +49,7 @@ export const updateDoctorSchema = z
     langues: langues.optional(),
     conventionne: z.boolean().optional(),
     cabinetId: objectId.optional(),
+    presentation: z.string().trim().max(1000, 'Présentation trop longue (1000 caractères maximum)').optional(),
     cabinet: cabinetInput.optional(),
   })
   .refine((d) => Object.keys(d).length > 0, { message: 'Aucun champ à modifier' })
